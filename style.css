@@ -1,0 +1,189 @@
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+html,
+body {
+  height: 100%;
+  font-family: Arial, sans-serif;
+}
+body {
+  display: flex;
+  flex-direction: column;
+}
+
+/* LAYOUT (Варіант 5) */
+.header-area,
+.footer-area {
+  background: #cde4f7;
+  padding: 10px;
+  display: flex;
+  border: 1px solid #000;
+}
+.block-x,
+.block-y {
+  width: 100px;
+  background: #fff;
+  border: 1px solid #000;
+  text-align: center;
+}
+.block-1,
+.block-7 {
+  flex-grow: 1;
+  padding: 0 20px;
+}
+.middle-wrapper {
+  display: flex;
+  flex: 1;
+}
+.block-2,
+.block-5 {
+  width: 20%;
+  background: #ffe4cd;
+  border: 1px solid #000;
+  padding: 10px;
+}
+.center-column {
+  width: 60%;
+  display: flex;
+  flex-direction: column;
+}
+.block-3,
+.block-6 {
+  background: #eaf3dd;
+  padding: 10px;
+  border: 1px solid #000;
+}
+.block-4 {
+  flex-grow: 1;
+  background: #fff;
+  padding: 20px;
+  border: 1px solid #000;
+  position: relative;
+}
+
+/* BUTTONS */
+button {
+  padding: 10px 20px;
+  cursor: pointer;
+  font-size: 16px;
+  margin: 5px;
+}
+
+/* === ANIMATION LAYER (Робоче поле) === */
+#work {
+  display: none; /* Приховано спочатку */
+  position: fixed;
+  /* Центрування поверх сторінки */
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+
+  /* Розміри згідно завдання: W(40%) + 10px */
+  width: calc(40vw + 10px);
+  height: calc(80vh + 50px);
+
+  background-color: #f0f0f0;
+  border: 2px solid #333;
+  z-index: 1000;
+  box-shadow: 0 0 20px rgba(0, 0, 0, 0.5);
+  flex-direction: column;
+}
+
+#controls {
+  height: calc(100% - 80vh); /* Решта висоти */
+  padding: 10px;
+  background: #ddd;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+#log-display {
+  font-size: 12px;
+  font-family: monospace;
+  width: 60%;
+  height: 100%;
+  overflow-y: auto;
+  background: #fff;
+  border: 1px solid #999;
+  padding: 5px;
+}
+
+#anim {
+  /* Розміри: W(40%) x H(80%) відносно вікна браузера, але тут всередині work */
+  width: 40vw;
+  height: 80vh;
+  margin: 0 auto; /* Центрування по горизонталі */
+  position: relative;
+  border: 5px solid blue;
+  box-sizing: content-box; /* Щоб рамка була зовні контенту */
+
+  /* Текстури (Background split) */
+  background-image: url("texture1.png"), url("texture2.png");
+  background-repeat: repeat, repeat;
+  background-size: 32px 32px, 32px 32px;
+  /* Верхня половина - texture1, Нижня - texture2 */
+  background-position: top left, bottom left;
+  background-attachment: local;
+  /* Градієнт для розділення (хак для CSS, якщо немає реальних картинок - закоментуйте вище і розкоментуйте це) */
+  /* background: linear-gradient(to bottom, #ccc 50%, #888 50%); */
+}
+
+/* Спеціальний стиль, щоб текстура займала рівно половину (реалізація через clip-path або div-шари складніша, спростимо через linear-gradient поверх картинок або просто приймемо як є) */
+/* Для точного виконання завдання про дві половини: */
+#anim::before {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 50%;
+  background: url("texture1.png");
+  opacity: 0.5;
+  z-index: 0;
+}
+#anim::after {
+  content: "";
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  width: 100%;
+  height: 50%;
+  background: url("texture2.png");
+  opacity: 0.5;
+  z-index: 0;
+}
+
+/* КРУГИ */
+.circle {
+  position: absolute;
+  width: 20px; /* Радіус 10px * 2 */
+  height: 20px;
+  border-radius: 50%;
+  z-index: 10;
+}
+.circle-blue {
+  background-color: blue;
+}
+.circle-orange {
+  background-color: orange;
+}
+
+/* Таблиця результатів */
+table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 10px;
+  margin-top: 10px;
+}
+th,
+td {
+  border: 1px solid #ccc;
+  padding: 4px;
+  text-align: left;
+}
+th {
+  background: #eee;
+}

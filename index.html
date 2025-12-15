@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+<html lang="uk">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Лабораторна 7 - Анімація</title>
+    <link rel="stylesheet" href="style.css" />
+  </head>
+  <body>
+    <div id="work">
+      <div id="controls">
+        <div id="log-display">Очікування подій...</div>
+        <div class="buttons-row">
+          <button id="close-anim-btn">Close</button>
+          <button id="action-btn">Start</button>
+        </div>
+      </div>
+      <div id="anim"></div>
+    </div>
+
+    <header class="header-area">
+      <div class="block-x">X</div>
+      <div class="block-1">Header Content</div>
+    </header>
+
+    <div class="middle-wrapper">
+      <aside class="block-2">Left Sidebar</aside>
+
+      <main class="center-column">
+        <section class="block-3">Top Center</section>
+
+        <section class="block-4">
+          <h2>Керування Анімацією</h2>
+          <p>Натисніть кнопку нижче, щоб відкрити вікно анімації.</p>
+          <button id="play-btn">PLAY</button>
+
+          <hr />
+          <h3>Звіт (порівняння даних)</h3>
+          <div id="comparison-table-container"></div>
+        </section>
+
+        <section class="block-6">Bottom Center</section>
+      </main>
+
+      <aside class="block-5">Right Sidebar</aside>
+    </div>
+
+    <footer class="footer-area">
+      <div class="block-7">Footer</div>
+      <div class="block-y">Y</div>
+    </footer>
+
+    <script src="script.js"></script>
+  </body>
+</html>
